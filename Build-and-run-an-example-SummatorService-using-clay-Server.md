@@ -2,7 +2,8 @@ See [example server](https://github.com/utrack/clay/blob/master/doc/example/main
 
 This example uses sample SummatorService API w/ YAML-annotated HTTP endpoints and bundled server `utrack/clay.Server`.
 
-First, generate your Go code from `.proto` using protoc:
+##### Generating Go code
+First, generate your Go code from [protofile](https://github.com/utrack/clay/blob/master/doc/example/pb/sum.proto) using protoc:
 ```
 cd doc/example/pb
 protoc -I/usr/local/include -I. \
@@ -12,6 +13,7 @@ protoc -I/usr/local/include -I. \
 ```
 - This command generates HTTP endpoints based on YAML description. See [Describing HTTP endpoints](https://github.com/utrack/clay/wiki/HTTP-EP-description) for info on YAML and inline HTTP endpoint definitons.
 
+##### Implementation
 Then [finish](https://github.com/utrack/clay/blob/master/doc/example/main.go#L25-L41) your gRPC service implementation as usual:
 ```
 // SumImpl is an implementation of SummatorService.
@@ -34,6 +36,7 @@ func (s *SumImpl) Sum(ctx context.Context, r *pb.SumRequest) (*pb.SumResponse, e
 }
 ```
 
+##### Wireup
 Add [helper method](https://github.com/utrack/clay/blob/master/doc/example/main.go#L45-L47) to the implementation, so it would implement the `"github.com/utrack/clay/transport".Service`:
 ```
 // GetDescription is a simple alias to the ServiceDesc constructor.
