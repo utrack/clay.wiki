@@ -10,7 +10,7 @@ protoc -I/usr/local/include -I. \
   -I$GOPATH/src/github.com/grpc-ecosystem/grpc-gateway/third_party/googleapis \
   --go_out=plugins=grpc:. --goclay_out=grpc_api_configuration=sum.yaml:. ./sum.proto
 ```
-- see TODO: Describing HTTP endpoints for info on YAML and inline HTTP endpoint description.
+- see [Describing HTTP endpoints](https://github.com/utrack/clay/wiki/HTTP-EP-description) for info on YAML and inline HTTP endpoint description.
 
 Then [finish](https://github.com/utrack/clay/blob/master/doc/example/main.go#L25-L41) your gRPC service implementation as usual:
 ```
