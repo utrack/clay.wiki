@@ -1,18 +1,19 @@
 You need to describe HTTP endpoints and parameters to expose your gRPC API methods over HTTP.
 There's two ways to do it:
 - Inline description in `.proto`
-  + Easier to generate and use
-  - Client generators need to be able to import `google/api/annotations.proto` ([here](https://github.com/googleapis/googleapis/blob/master/google/api/annotations.proto)) to generate anything
+  - \+ Easier to generate and use
+  - \- Client generators need to be able to import `google/api/annotations.proto` ([here](https://github.com/googleapis/googleapis/blob/master/google/api/annotations.proto)) to generate anything
 - Separate YAML
-  + proto's API description is cleaner
-  + clients don't need to import any external dependencies for generation
-  + All HTTP paths for many services can be described in one file
-  - server generation command is longer/less flexible
+  - \+ Proto's API description is cleaner
+  - \+ Clients don't need to import any external dependencies for generation
+  - \+ All HTTP paths for many services can be described in one file
+  - \- Server generation command is longer/less flexible
+  - \- It's harder to keep proto and HTTP definitions in sync
 
 See [official doc](https://cloud.google.com/endpoints/docs/grpc/transcoding) for more details.
 
 ### Inline description
-You need to import `google/api/annotations.proto` and escribe your endpoints using `google.api.http` option:
+You need to import `google/api/annotations.proto` and describe your endpoints using `google.api.http` option:
 ```
 syntax = "proto3";
 package foopkg;
